@@ -3,8 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tracker Financiero Sofisticado</title>
+    <title>Tracker Financiero</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+
     <style>
+        :root {
+            --bg-color: #FCF7E9;      /* Crema */
+            --text-color: #16161D;    /* Negro Suave */
+            --primary: #67378D;       /* Púrpura Profundo */
+            --accent: #A77DF9;        /* Lavanda */
+            --white: #FFFFFF;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -12,529 +25,345 @@
         }
         
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 40px 20px;
+            font-family: 'Source Serif 4', serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 60px 20px;
         }
         
         .container {
-            max-width: 1200px;
+            max-width: 900px; /* Más estrecho para lectura minimalista */
             margin: 0 auto;
         }
         
+        /* Header Minimalista */
         .header {
             text-align: center;
-            color: white;
-            margin-bottom: 40px;
+            margin-bottom: 80px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(103, 55, 141, 0.1);
         }
         
         .header h1 {
-            font-size: 2.5em;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            font-size: 3em;
+            font-weight: 400; /* Más fino */
+            color: var(--primary);
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
         }
         
         .header p {
-            font-size: 1.1em;
-            opacity: 0.9;
+            font-size: 1.2em;
+            color: var(--text-color);
+            font-style: italic;
+            opacity: 0.8;
         }
         
+        /* Tarjetas Limpias */
         .card {
-            background: white;
-            border-radius: 15px;
-            padding: 30px;
-            margin-bottom: 30px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+            background: transparent;
+            margin-bottom: 60px;
         }
         
         .card h2 {
-            color: #667eea;
-            margin-bottom: 20px;
+            color: var(--primary);
+            margin-bottom: 25px;
             font-size: 1.8em;
+            font-weight: 600;
+            border-left: 3px solid var(--accent);
+            padding-left: 15px;
         }
         
         .card p {
-            color: #555;
-            line-height: 1.8;
+            color: var(--text-color);
             margin-bottom: 15px;
+            font-size: 1.05em;
         }
         
+        /* Listas Estilizadas */
         .feature-list {
             list-style: none;
             margin: 20px 0;
         }
         
         .feature-list li {
-            padding: 10px 0;
+            padding: 8px 0;
             padding-left: 30px;
             position: relative;
-            color: #333;
         }
         
         .feature-list li:before {
-            content: "✓";
+            content: "•"; /* Bullet minimalista en lugar de check */
             position: absolute;
             left: 0;
-            color: #667eea;
-            font-weight: bold;
-            font-size: 1.2em;
+            color: var(--accent);
+            font-size: 1.5em;
+            line-height: 1rem;
         }
         
+        /* Botones Elegantes */
         .btn-container {
             display: flex;
-            gap: 15px;
-            margin-top: 25px;
+            gap: 20px;
+            margin-top: 40px;
+            justify-content: center;
             flex-wrap: wrap;
         }
         
         .btn {
-            padding: 15px 30px;
-            border: none;
-            border-radius: 10px;
+            padding: 15px 40px;
+            border: 1px solid var(--primary);
             font-size: 1em;
-            font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
             text-decoration: none;
             display: inline-block;
+            font-family: 'Source Serif 4', serif;
+            letter-spacing: 0.5px;
         }
         
         .btn-primary {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+            background: var(--primary);
+            color: var(--bg-color);
         }
         
         .btn-primary:hover {
-            transform: scale(1.05);
-            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--text-color);
         }
         
         .btn-secondary {
-            background: white;
-            color: #667eea;
-            border: 2px solid #667eea;
+            background: transparent;
+            color: var(--primary);
         }
         
         .btn-secondary:hover {
-            background: #f5f5f5;
-            transform: scale(1.05);
+            background: rgba(167, 125, 249, 0.1);
         }
         
+        /* Steps Grid */
         .steps {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .step {
+            padding: 20px;
+            border: 1px solid rgba(22, 22, 29, 0.1); /* Borde sutil */
+            background: var(--white);
+        }
+        
+        .step h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Sheets Grid */
+        .sheets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 20px;
             margin: 30px 0;
         }
         
-        .step {
-            background: #f8f9ff;
-            padding: 20px;
-            border-radius: 10px;
-            border-left: 4px solid #667eea;
-        }
-        
-        .step h3 {
-            color: #667eea;
-            margin-bottom: 10px;
-            font-size: 1.2em;
-        }
-        
-        .step p {
-            color: #666;
-            font-size: 0.95em;
-        }
-        
-        .highlight {
-            background: #fff3cd;
-            padding: 20px;
-            border-radius: 10px;
-            border-left: 4px solid #ffc107;
-            margin: 20px 0;
-        }
-        
-        .highlight strong {
-            color: #856404;
-        }
-        
-        .sheets-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            margin: 25px 0;
-        }
-        
         .sheet-card {
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-            padding: 20px;
-            border-radius: 10px;
+            background: var(--white);
+            padding: 25px;
             text-align: center;
-            border: 2px solid #e0e0e0;
+            border: 1px solid rgba(103, 55, 141, 0.1);
+            transition: border-color 0.3s;
+        }
+        
+        .sheet-card:hover {
+            border-color: var(--primary);
         }
         
         .sheet-card h4 {
-            color: #333;
-            margin-bottom: 10px;
-            font-size: 1.3em;
-        }
-        
-        .sheet-card p {
-            color: #666;
-            font-size: 0.9em;
+            color: var(--primary);
+            margin: 15px 0 5px 0;
+            font-weight: 600;
         }
         
         .icon {
-            font-size: 2em;
-            margin-bottom: 10px;
+            font-size: 1.5em;
+            opacity: 0.8;
+        }
+
+        /* Cajas de información (Restyling Minimalista) */
+        .highlight, .note, .info-box {
+            background: rgba(167, 125, 249, 0.15); /* A77DF9 con opacidad */
+            padding: 25px;
+            margin: 30px 0;
+            border-left: 2px solid var(--primary);
+            color: var(--text-color);
         }
         
-        .note {
-            background: #e3f2fd;
-            padding: 15px;
-            border-radius: 8px;
-            border-left: 4px solid #2196F3;
-            margin: 15px 0;
-            color: #1565c0;
+        .highlight strong, .note strong, .info-box strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 5px;
         }
-        
-        .code {
-            background: #f5f5f5;
-            padding: 15px;
-            border-radius: 8px;
-            font-family: 'Courier New', monospace;
-            overflow-x: auto;
-            margin: 10px 0;
-            font-size: 0.9em;
-        }
-        
-        .info-box {
-            background: #e8f5e9;
-            padding: 20px;
-            border-radius: 10px;
-            border-left: 4px solid #4CAF50;
+
+        /* Código de colores (mantenido funcional pero estilizado) */
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
             margin: 20px 0;
         }
         
-        .info-box strong {
-            color: #2e7d32;
+        .color-item {
+            padding: 10px;
+            font-size: 0.9em;
+            border: 1px solid rgba(0,0,0,0.05);
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* Footer / Call to Action Final */
+        .cta-box {
+            background: var(--primary);
+            color: var(--bg-color);
+            padding: 60px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .cta-box h2 {
+            color: var(--bg-color);
+            border: none;
+            padding: 0;
+        }
+
+        .cta-box p {
+            color: rgba(252, 247, 233, 0.8);
+        }
+
+        .cta-box .btn-secondary {
+            border-color: var(--bg-color);
+            color: var(--bg-color);
         }
         
+        .cta-box .btn-secondary:hover {
+            background: var(--bg-color);
+            color: var(--primary);
+        }
+
         @media (max-width: 768px) {
-            .header h1 {
-                font-size: 1.8em;
-            }
-            
-            .card {
-                padding: 20px;
-            }
-            
-            .btn-container {
-                flex-direction: column;
-            }
-            
-            .btn {
-                width: 100%;
-                text-align: center;
-            }
+            .header h1 { font-size: 2.2em; }
+            .btn-container { flex-direction: column; }
+            .btn { width: 100%; text-align: center; }
         }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <h1>💰 TRACKER FINANCIERO SOFISTICADO</h1>
+            <h1>Tracker Financiero Sofisticado</h1>
             <p>Tu asistente personal para simplificar tus finanzas con IA</p>
         </div>
         
-        <!-- Card 1: Bienvenida -->
         <div class="card">
-            <h2>🎯 ¿Qué es este tracker?</h2>
-            <p>Es un Google Sheet completamente automatizado que te ayuda a:</p>
+            <h2>¿Qué es este tracker?</h2>
+            <p>Es un Google Sheet completamente automatizado diseñado para brindarte claridad financiera sin el ruido visual habitual. Te ayuda a:</p>
             <ul class="feature-list">
-                <li><strong>Ver tus finanzas de un vistazo</strong> con un dashboard visual</li>
-                <li><strong>Trackear ingresos variables</strong> (freelance, proyectos, pasivos)</li>
-                <li><strong>Registrar gastos diarios</strong> en menos de 30 segundos</li>
-                <li><strong>Comparar contra presupuesto</strong> automáticamente</li>
-                <li><strong>Recibir análisis inteligentes</strong> sobre dónde va tu dinero</li>
-                <li><strong>Ver proyecciones</strong> de lo que gastarás este mes</li>
-                <li><strong>Celebrar tu ahorro</strong> con gráficos motivadores</li>
+                <li>Ver tus finanzas de un vistazo con un dashboard limpio.</li>
+                <li>Trackear ingresos variables (freelance, proyectos).</li>
+                <li>Registrar gastos diarios en menos de 30 segundos.</li>
+                <li>Comparar contra presupuesto automáticamente.</li>
+                <li>Recibir análisis inteligentes sobre tu flujo de caja.</li>
             </ul>
             
             <div class="highlight">
-                <strong>✨ Lo mejor:</strong> No tienes que hacer cálculos. Todo es automático. Solo registra gastos e ingresos, el sheet hace el trabajo.
+                <strong>✨ La filosofía:</strong> Menos fricción, más claridad. No tienes que hacer cálculos. Solo registra; el sistema hace el resto.
             </div>
         </div>
         
-        <!-- Card 2: Estructura -->
         <div class="card">
-            <h2>📊 ¿Cómo está organizado?</h2>
-            <p>El tracker tiene 5 sheets (hojas) interconectadas:</p>
+            <h2>Organización</h2>
+            <p>El sistema consta de 5 módulos interconectados:</p>
             
             <div class="sheets-grid">
                 <div class="sheet-card">
                     <div class="icon">📈</div>
-                    <h4>DASHBOARD</h4>
-                    <p>Vista general: ingreso, gastos, ahorro de un vistazo</p>
+                    <h4>Dashboard</h4>
+                    <p>Vista general y ahorro</p>
                 </div>
                 <div class="sheet-card">
                     <div class="icon">💵</div>
-                    <h4>INGRESOS</h4>
-                    <p>Trackea tus ingresos variables por fuente</p>
+                    <h4>Ingresos</h4>
+                    <p>Fuentes variables</p>
                 </div>
                 <div class="sheet-card">
                     <div class="icon">🛒</div>
-                    <h4>GASTOS</h4>
-                    <p>Registro diario de todo lo que gastas</p>
+                    <h4>Gastos</h4>
+                    <p>Registro diario</p>
                 </div>
                 <div class="sheet-card">
                     <div class="icon">🎯</div>
-                    <h4>PRESUPUESTO</h4>
-                    <p>Compara límites vs. gasto real</p>
+                    <h4>Presupuesto</h4>
+                    <p>Límites vs Realidad</p>
                 </div>
                 <div class="sheet-card">
                     <div class="icon">📉</div>
-                    <h4>ANÁLISIS</h4>
-                    <p>Gráficos, tendencias e insights</p>
+                    <h4>Análisis</h4>
+                    <p>Insights y datos</p>
                 </div>
             </div>
         </div>
         
-        <!-- Card 3: Instrucciones -->
         <div class="card">
-            <h2>🚀 Cómo usar este tracker (paso a paso)</h2>
+            <h2>Flujo de Trabajo</h2>
             
             <div class="steps">
                 <div class="step">
-                    <h3>Paso 1: Descarga</h3>
-                    <p>Haz clic en el botón abajo. Se abrirá un Google Sheet template. Dale a "Hacer una copia".</p>
+                    <h3>01. Descarga</h3>
+                    <p>Usa el botón al final de esta página para acceder al template y crea tu copia.</p>
                 </div>
                 <div class="step">
-                    <h3>Paso 2: Personaliza</h3>
-                    <p>Entra en el DASHBOARD. Cambia tu nombre, meta de ahorro y moneda si es necesario.</p>
+                    <h3>02. Configura</h3>
+                    <p>En el DASHBOARD, ajusta tu nombre y moneda. En PRESUPUESTO, define tus límites.</p>
                 </div>
                 <div class="step">
-                    <h3>Paso 3: Configura</h3>
-                    <p>En PRESUPUESTO, ingresa cuánto quieres gastar en cada categoría mensualmente.</p>
+                    <h3>03. Registra</h3>
+                    <p>Cuando gastes, ve a GASTOS: fecha, categoría y monto. Toma segundos.</p>
                 </div>
                 <div class="step">
-                    <h3>Paso 4: Registra</h3>
-                    <p>Cada vez que gastes, abre GASTOS y agrega: fecha, categoría, monto. 30 segundos.</p>
-                </div>
-                <div class="step">
-                    <h3>Paso 5: Observa</h3>
-                    <p>Cada domingo, abre DASHBOARD. Verás tu resumen visual. ¿Vas bien? ¿Necesitas ajustar?</p>
-                </div>
-                <div class="step">
-                    <h3>Paso 6: Analiza</h3>
-                    <p>Al final del mes, revisa ANÁLISIS. Verás gráficos, tendencias y qué ajustar para el próximo mes.</p>
+                    <h3>04. Analiza</h3>
+                    <p>Revisa el DASHBOARD semanalmente y la hoja de ANÁLISIS al final del mes.</p>
                 </div>
             </div>
-            
-            <div class="info-box">
-                <strong>💡 Consejo:</strong> Los primeros 3 días es extraño. Después se convierte en hábito. En 2 semanas tendrás claridad mental total sobre tu dinero.
-            </div>
         </div>
-        
-        <!-- Card 4: Qué encontrarás -->
+
         <div class="card">
-            <h2>✨ ¿Qué encontrarás en cada sheet?</h2>
+            <h2>Detalles del Sistema</h2>
             
-            <h3 style="color: #667eea; margin-top: 20px;">📈 DASHBOARD (Lo primero que ves)</h3>
-            <p>Muestra en tiempo real:</p>
-            <ul class="feature-list">
-                <li>Ingreso total del mes</li>
-                <li>Gastos totales del mes</li>
-                <li>Dinero disponible</li>
-                <li>Tu meta de ahorro vs. realidad</li>
-                <li>Estado general (¿Vas bien o necesitas ajustar?)</li>
-                <li>Ahorro acumulado de todos los meses</li>
-                <li>Gráfico de categorías (dónde va tu dinero)</li>
-                <li>Alertas si te excedes en alguna categoría</li>
-            </ul>
+            <p><strong>DASHBOARD:</strong> Tu centro de control. Muestra ingreso total, gastos, ahorro acumulado y alertas si excedes categorías.</p>
+            <p><strong>INGRESOS:</strong> Diseñado para la economía moderna. Registra cliente, tipo de proyecto y recurrencia.</p>
+            <p><strong>GASTOS:</strong> Dropdowns inteligentes para categorizar (Esencial vs No esencial) y medio de pago.</p>
+            <p><strong>PRESUPUESTO:</strong> Visualización de barras de progreso sobre cuánto dinero te queda disponible en cada área.</p>
             
-            <h3 style="color: #667eea; margin-top: 30px;">💵 INGRESOS</h3>
-            <p>Perfecto para ingresos variables. Registras:</p>
-            <ul class="feature-list">
-                <li>Fecha</li>
-                <li>Fuente (Cliente A, Freelance, Membresía, etc)</li>
-                <li>Categoría (Proyecto, Pasivo, Negocio)</li>
-                <li>Monto</li>
-                <li>¿Es recurrente o puntual?</li>
-            </ul>
-            <p>El sheet automáticamente calcula: total, promedio, ingreso máximo y mínimo.</p>
-            
-            <h3 style="color: #667eea; margin-top: 30px;">🛒 GASTOS</h3>
-            <p>Aquí registras cada gasto:</p>
-            <ul class="feature-list">
-                <li>Fecha del gasto</li>
-                <li>Categoría (dropdown: Alimentación, Transporte, etc)</li>
-                <li>Subcategoría (Supermercado, Uber, Netflix)</li>
-                <li>Monto exacto</li>
-                <li>Descripción (qué compraste)</li>
-                <li>¿Es esencial o no esencial?</li>
-                <li>Medio de pago (Efectivo, Tarjeta, App)</li>
-            </ul>
-            <p>Los gastos aparecen automáticamente en PRESUPUESTO y ANÁLISIS.</p>
-            
-            <h3 style="color: #667eea; margin-top: 30px;">🎯 PRESUPUESTO</h3>
-            <p>La comparativa más importante:</p>
-            <ul class="feature-list">
-                <li>Categoría vs. Límite vs. Gasto Real</li>
-                <li>Dinero disponible en cada categoría</li>
-                <li>% usado (alertas en rojo si te excedes)</li>
-                <li>Gráfico visual de cada categoría</li>
-            </ul>
-            
-            <h3 style="color: #667eea; margin-top: 30px;">📉 ANÁLISIS</h3>
-            <p>Los insights más valiosos:</p>
-            <ul class="feature-list">
-                <li>Gráfico pastel: distribución de gastos</li>
-                <li>Gráfico línea: tendencia de gastos por día</li>
-                <li>Comparativa Esencial vs. No Esencial</li>
-                <li>Insights automáticos (recomendaciones)</li>
-                <li>Proyecciones: qué pasará si sigues gastando igual</li>
-                <li>Comparativa últimos 3 meses</li>
-            </ul>
         </div>
         
-        <!-- Card 5: Características especiales -->
         <div class="card">
-            <h2>🎨 Características Especiales</h2>
+            <h2>Código de Color</h2>
+            <p>Categorización visual para una identificación rápida:</p>
             
-            <h3 style="color: #667eea; margin-bottom: 15px;">🎨 Código de colores inteligente</h3>
-            <p>Cada categoría tiene su color para visualizar rápidamente:</p>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 15px 0;">
-                <div style="background: #4CAF50; padding: 10px; border-radius: 5px; color: white;"><strong>Alimentación</strong> Verde</div>
-                <div style="background: #2196F3; padding: 10px; border-radius: 5px; color: white;"><strong>Transporte</strong> Azul</div>
-                <div style="background: #9C27B0; padding: 10px; border-radius: 5px; color: white;"><strong>Servicios</strong> Púrpura</div>
-                <div style="background: #FF9800; padding: 10px; border-radius: 5px; color: white;"><strong>Entretenimiento</strong> Naranja</div>
-                <div style="background: #F44336; padding: 10px; border-radius: 5px; color: white;"><strong>Salud</strong> Rojo</div>
-                <div style="background: #FFC107; padding: 10px; border-radius: 5px; color: #333;"><strong>Educación</strong> Amarillo</div>
-            </div>
-            
-            <h3 style="color: #667eea; margin-top: 30px; margin-bottom: 15px;">⚡ Fórmulas automáticas</h3>
-            <p>No tienes que hacer cálculos. Todo se actualiza automáticamente:</p>
-            <ul class="feature-list">
-                <li>Gastos totales por categoría</li>
-                <li>Disponible en cada categoría</li>
-                <li>Porcentaje usado</li>
-                <li>Proyecciones de gasto</li>
-                <li>Comparativas mes anterior</li>
-            </ul>
-            
-            <h3 style="color: #667eea; margin-top: 30px; margin-bottom: 15px;">📊 Gráficos motivadores</h3>
-            <p>Visualiza tu progreso:</p>
-            <ul class="feature-list">
-                <li>Pastel: Dónde va tu dinero</li>
-                <li>Línea: Evolución de gastos</li>
-                <li>Barras: Presupuesto vs. Real</li>
-                <li>Columnas: Esencial vs. No Esencial</li>
-            </ul>
-            
-            <div class="note">
-                <strong>💡 Uso inteligente:</strong> Abre el DASHBOARD cada domingo. Tarda 2 minutos. Ver tu progreso visual es motivador y te ayuda a tomar mejores decisiones.
-            </div>
-        </div>
-        
-        <!-- Card 6: Ventajas -->
-        <div class="card">
-            <h2>✅ Ventajas de usar este tracker</h2>
-            <ul class="feature-list">
-                <li><strong>Automatizado:</strong> Ingresas datos 1 vez, el sheet calcula todo</li>
-                <li><strong>Visual:</strong> Entiende tus finanzas de un vistazo</li>
-                <li><strong>Motivador:</strong> Ver tu ahorro crecer es muy satisfactorio</li>
-                <li><strong>Accionable:</strong> Identifica exactamente dónde reducir</li>
-                <li><strong>Comparativo:</strong> Ve tu progreso mes a mes</li>
-                <li><strong>Flexible:</strong> Personaliza categorías y límites</li>
-                <li><strong>Compartible:</strong> Usa con tu pareja/familia si quieres</li>
-                <li><strong>Gratis:</strong> Solo necesitas Google cuenta (que ya tienes)</li>
-            </ul>
-        </div>
-        
-        <!-- Card 7: Llamada a acción -->
-        <div class="card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
-            <h2 style="color: white;">🚀 Listo para empezar?</h2>
-            <p style="color: rgba(255,255,255,0.9); font-size: 1.1em;">Haz clic abajo y empieza a tomar control de tus finanzas HOY.</p>
-            
-            <div class="btn-container" style="margin-top: 30px;">
-                <a href="https://docs.google.com/spreadsheets/d/1ABiwzRzkaE9b5lP15u5Kbo_5TdXX97zB/edit?usp=sharing&ouid=112177222376022789232&rtpof=true&sd=true" class="btn btn-secondary" style="background: white; color: #667eea;">
-                    📊 Abrir Tracker
-                </a>
-                <button class="btn btn-secondary" onclick="copyLink()" style="background: rgba(255,255,255,0.2); color: white; border-color: white;">
-                    📋 Copiar instrucciones
-                </button>
-            </div>
-            
-            <div style="margin-top: 30px; padding: 20px; background: rgba(255,255,255,0.1); border-radius: 10px; text-align: center;">
-                <p style="font-size: 0.95em; margin-bottom: 10px;"><strong>✨ Si el link anterior no funciona, ve aquí:</strong></p>
-                <p style="font-size: 0.9em; word-break: break-all; background: rgba(0,0,0,0.1); padding: 10px; border-radius: 5px;">
-                    google.com/sheets → Crear nueva hoja de cálculo → Importa esta plantilla
-                </p>
-            </div>
-            
-            <div style="margin-top: 25px; text-align: center; font-size: 0.95em;">
-                <p><strong>🎯 Primera semana:</strong> Solo registra gastos. Observa sin juzgar.</p>
-                <p><strong>🎯 Segunda semana:</strong> Verás patrones. Empieza a ajustar.</p>
-                <p><strong>🎯 Tercer semana:</strong> Notas la diferencia. Celebra tu avance.</p>
-            </div>
-        </div>
-        
-        <!-- Card 8: FAQ -->
-        <div class="card">
-            <h2>❓ Preguntas frecuentes</h2>
-            
-            <h3 style="color: #667eea; margin-top: 20px;">¿Necesito saber de Google Sheets?</h3>
-            <p>No. Todo está pre-configurado. Solo rellena las columnas designadas. El resto es automático.</p>
-            
-            <h3 style="color: #667eea; margin-top: 20px;">¿Puedo compartirlo con mi pareja?</h3>
-            <p>Sí. Google Sheets permite compartir en tiempo real. Ambos ven cambios instantáneamente.</p>
-            
-            <h3 style="color: #667eea; margin-top: 20px;">¿Cuánto tiempo toma usar lo cada día?</h3>
-            <p>30 segundos. Solo entra, agrega una fila con: fecha, categoría, monto. Listo.</p>
-            
-            <h3 style="color: #667eea; margin-top: 20px;">¿Qué pasa si olvido un gasto?</h3>
-            <p>No es un problema. Agrégalo cuando lo recuerdes. El sistema es flexible.</p>
-            
-            <h3 style="color: #667eea; margin-top: 20px;">¿Puedo cambiar las categorías?</h3>
-            <p>Totalmente. El tracker está pensado para adaptarse a TI, no al revés. Personaliza como necesites.</p>
-            
-            <h3 style="color: #667eea; margin-top: 20px;">¿Y si tengo varias fuentes de ingreso?</h3>
-            <p>Perfecto. Para eso existe el sheet de INGRESOS. Registra cada fuente por separado.</p>
-        </div>
-        
-        <!-- Card 9: Siguiente paso -->
-        <div class="card">
-            <h2>📝 Tu siguiente paso</h2>
-            <ol style="padding-left: 30px; color: #555; line-height: 2;">
-                <li>Haz clic en "Abrir Tracker" arriba</li>
-                <li>Copia el documento a tu Google Drive</li>
-                <li>Personaliza el DASHBOARD con tu información</li>
-                <li>Agrega tus límites de presupuesto en PRESUPUESTO</li>
-                <li>Empieza a registrar gastos en GASTOS</li>
-                <li>Abre DASHBOARD cada domingo para ver tu progreso</li>
-                <li>Al mes 2, observa ANÁLISIS para ver tendencias</li>
-            </ol>
-            
-            <div class="highlight" style="margin-top: 30px;">
-                <strong>🎁 Bonus:</strong> Este tracker está diseñado para ser el complemento perfecto de la clase de IA. Usa los prompts para generar ideas de presupuesto, y usa el tracker para monitorear tu progreso.
-            </div>
-        </div>
-    </div>
-    
-    <script>
-        function copyLink() {
-            const text = "Instrucciones: 1) Abre Google Sheets 2) Copia el template 3) Personaliza 4) Registra gastos 5) Abre Dashboard cada domingo";
-            navigator.clipboard.writeText(text).then(() => {
-                alert('✅ Instrucciones copiadas al portapapeles');
-            });
-        }
-    </script>
-</body>
-</html>
+            <div class="color-grid">
+                <div class="color-item"><span class
