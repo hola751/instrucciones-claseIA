@@ -366,4 +366,54 @@
             <p>Categorización visual para una identificación rápida:</p>
             
             <div class="color-grid">
-                <div class="color-item"><span class
+                <div class="color-item"><span class="dot" style="background: #4CAF50;"></span> Alimentación</div>
+                <div class="color-item"><span class="dot" style="background: #2196F3;"></span> Transporte</div>
+                <div class="color-item"><span class="dot" style="background: #9C27B0;"></span> Servicios</div>
+                <div class="color-item"><span class="dot" style="background: #FF9800;"></span> Entretenimiento</div>
+                <div class="color-item"><span class="dot" style="background: #F44336;"></span> Salud</div>
+                <div class="color-item"><span class="dot" style="background: #FFC107;"></span> Educación</div>
+            </div>
+            
+            <div class="note">
+                <strong>💡 Uso inteligente:</strong> La consistencia es clave. Abre el tracker cada domingo por 2 minutos para mantener la consciencia financiera.
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>Preguntas Frecuentes</h2>
+            <ul class="feature-list">
+                <li><strong>¿Necesito saber Excel/Sheets?</strong> No, está pre-programado.</li>
+                <li><strong>¿Es colaborativo?</strong> Sí, puedes compartirlo con tu pareja o socios.</li>
+                <li><strong>¿Puedo editar categorías?</strong> Absolutamente, es 100% personalizable.</li>
+            </ul>
+        </div>
+        
+        <div class="cta-box">
+            <h2>Comienza Ahora</h2>
+            <p>Toma el control de tus finanzas con elegancia y precisión.</p>
+            
+            <div class="btn-container">
+                <a href="https://docs.google.com/spreadsheets/d/1ABiwzRzkaE9b5lP15u5Kbo_5TdXX97zB/edit?usp=sharing&ouid=112177222376022789232&rtpof=true&sd=true" class="btn btn-secondary" target="_blank">
+                    Abrir Tracker Financiero
+                </a>
+                <button class="btn btn-secondary" onclick="copyLink()" style="border-style: dashed;">
+                    Copiar Instrucciones
+                </button>
+            </div>
+            
+            <div style="margin-top: 30px; font-size: 0.85em; opacity: 0.6;">
+                Si el enlace no abre directamente, copia y pega la URL en tu navegador.
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function copyLink() {
+            const text = "Instrucciones: 1) Abre el link 2) Archivo > Hacer una copia 3) Personaliza Dashboard 4) Registra gastos diariamente";
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Instrucciones copiadas al portapapeles');
+            });
+        }
+    </script>
+</body>
+</html>
